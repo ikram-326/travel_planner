@@ -1,3 +1,4 @@
+import time
 import re
 import json
 import math
@@ -92,7 +93,7 @@ def fmt(v):
 def ask_gemini(prompt):
     client = genai.Client()
     last_error = None
-    for attempt in range(2):
+    for attempt in range(4):
         try:
             response = client.models.generate_content(
                 model=MODEL,
@@ -110,8 +111,13 @@ def ask_gemini(prompt):
             return json.loads(text)
         except json.JSONDecodeError as e:
             last_error = e
+        except Exception as e:
+            last_error = e
+            busy = "503" in str(e) or "UNAVAILABLE" in str(e)
+            if not busy:
+                raise
+            time.sleep(3 * (attempt + 1))
     raise last_error
-
 
 def show_ai_error(e):
     if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
