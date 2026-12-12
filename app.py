@@ -45,7 +45,11 @@ On the first day, start after the arrival time. On the last day, finish before t
 Keep each text short (one or two sentences)."""
 
 CSS = """<style>
-.stApp { background: linear-gradient(160deg, #eaf4ff 0%, #fff6ec 100%); }
+.stApp, [data-testid="stAppViewContainer"] {
+  background-color: #eaf4ff !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><text x='15' y='55' font-size='34' opacity='0.14'>✈️</text><text x='100' y='80' font-size='30' opacity='0.14'>🌍</text><text x='40' y='150' font-size='30' opacity='0.14'>🧳</text><text x='125' y='160' font-size='28' opacity='0.14'>🏝️</text></svg>"), linear-gradient(160deg, #dff0ff 0%, #fff1e0 100%) !important;
+}
+[data-testid="stHeader"] { background: transparent !important; }
 h2, h3 { color: #12355b; }
 .hero { border-radius: 20px; padding: 48px 32px; margin-bottom: 18px; color: white; }
 .hero h1 { color: white; margin: 0; font-size: 2.4rem; }
